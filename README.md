@@ -31,6 +31,19 @@ JDK 25. Output lands in `build/libs/kloberpacks-mc<version>-<mod_version>.jar`.
 
 `checkPresets` runs with `build` and fails if a bundled archive is missing or unreadable.
 
+## Download
+
+Grab the jar for your game version from the [latest release](https://github.com/qemvix/KloberPacks/releases/latest)
+and drop it in `.minecraft/mods` beside Fabric API:
+
+- [Minecraft 26.3](https://github.com/qemvix/KloberPacks/releases/download/v2.2.0/kloberpacks-mc26.3-2.2.0.jar)
+- [Minecraft 26.2](https://github.com/qemvix/KloberPacks/releases/download/v2.2.0/kloberpacks-mc26.2-2.2.0.jar)
+- [Minecraft 26.1](https://github.com/qemvix/KloberPacks/releases/download/v2.2.0/kloberpacks-mc26.1-2.2.0.jar)
+
+Requires Fabric Loader 0.20.1+, Fabric API for the same Minecraft version, and Java 25. Each jar declares an
+exact version range, so installing the wrong one is refused by the loader instead of failing later.
+`SHA256SUMS.txt` next to the assets lets you verify them: `sha256sum -c SHA256SUMS.txt`.
+
 ## Keys
 
 `K` opens the studio, `J` toggles every override at once. Both are remappable under
@@ -38,4 +51,5 @@ JDK 25. Output lands in `build/libs/kloberpacks-mc<version>-<mod_version>.jar`.
 
 ## Release
 
-Tagged releases and their jars are described in `release/v<version>/RELEASE_NOTES.md`.
+Release notes, checksums and the jars for every published version live in `release/v<version>/` and on the
+[releases page](https://github.com/qemvix/KloberPacks/releases).
