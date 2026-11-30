@@ -27,5 +27,5 @@ local.properties
 # Preset archives are part of the source tree and must stay tracked.
 !src/client/resources/assets/kloberpacks/presets/*.zip
 
-# Release jars are published as release assets, not committed. Notes and checksums are tracked.
-release/**/*.jar
+# The published release artifacts are versioned in this repository (no external object storage).
+# They are rebuilt from the matching tag with: ./gradlew build -Ptarget_minecraft=<version>
