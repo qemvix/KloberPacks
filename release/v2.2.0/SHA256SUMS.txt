@@ -1,0 +1,3 @@
+07ae86c9f34e571f6df18f3ed92da4265cee791debf077970391ca2c2d15ef6e  kloberpacks-mc26.1-2.2.0.jar
+25d97136c782daaab3e2a9153cf95536961fb15b7a7fdffe59140e043bb2493f  kloberpacks-mc26.2-2.2.0.jar
+ae60bb9ccce3579e0a3e2e657eccf680131a1a6857d9ae2a8d6fb4547b0b1746  kloberpacks-mc26.3-2.2.0.jar

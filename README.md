@@ -1,0 +1,41 @@
+# KloberPacks
+
+A client-side Fabric mod for Minecraft Java 26.1 – 26.3 that turns the resource pack into something you can
+edit from inside the game: browse every texture target, take an alternative from a bundled preset or an
+installed pack, draw your own in a pixel editor, see it on your live player model, and export a standard
+resource pack.
+
+Built per Minecraft minor release. Each jar declares an exact version range and is compiled against that
+release's mappings.
+
+## Build
+
+```
+./gradlew build                              # Minecraft 26.3 (default target)
+./gradlew build -Ptarget_minecraft=26.1      # or 26.2 / 26.3
+./gradlew test                               # 138 unit tests, no game required
+./gradlew runClient                          # dev instance in ./run
+```
+
+JDK 25. Output lands in `build/libs/kloberpacks-mc<version>-<mod_version>.jar`.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `src/main` | Game-independent model: config, presets, texture references, pack planning, editor pixels |
+| `src/client` | Screens, widgets, discovery, live preview, pack writing and activation |
+| `src/versions/<v>` | The two per-release adapters (`VersionKeyMapping`, `VersionScreenOpen`) |
+| `src/test` | JUnit 5 suite over the common source set |
+| `src/client/resources/assets/kloberpacks/presets` | The nine bundled preset archives and their manifest |
+
+`checkPresets` runs with `build` and fails if a bundled archive is missing or unreadable.
+
+## Keys
+
+`K` opens the studio, `J` toggles every override at once. Both are remappable under
+*Settings → Controls → KloberPacks*.
+
+## Release
+
+Tagged releases and their jars are described in `release/v<version>/RELEASE_NOTES.md`.

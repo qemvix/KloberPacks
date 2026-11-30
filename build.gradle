@@ -1,0 +1,133 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+/*
+ * KloberPacks is built per Minecraft minor release. Each stable 26.x target gets its own
+ * source set under src/versions/<version> because the GUI, input and resource-pack APIs are
+ * not identical between releases. The default target is 26.3 (see gradle.properties).
+ */
+def targetMinecraft = providers.gradleProperty('target_minecraft').orElse(project.minecraft_version).get()
+def targets = [
+	'26.1': [api: '0.155.3+26.1.2', loader: '0.20.1', java: 25],
+	'26.2': [api: '0.161.0+26.2', loader: '0.20.1', java: 25],
+	'26.3': [api: '0.167.0+26.3', loader: '0.20.1', java: 25]
+]
+if (!targets.containsKey(targetMinecraft)) {
+	throw new GradleException("Unsupported target_minecraft '${targetMinecraft}'. Choose 26.1, 26.2 or 26.3.")
+}
+def target = targets[targetMinecraft]
+def versionSource = "src/versions/${targetMinecraft}"
+def minimumFabricLoader = '0.20.1'
+
+/*
+ * Each jar is compiled against one release's mappings, so it must only claim that release line.
+ * "~26.1" would also accept 26.2 and 26.3, where the input and screen APIs differ.
+ */
+def rangeParts = targetMinecraft.split(/\./)
+def minecraftRange = ">=${targetMinecraft} <${rangeParts[0]}.${(rangeParts[1] as int) + 1}"
+
+group = project.maven_group
+version = project.mod_version
+base {
+	archivesName = "${project.archives_base_name}-mc${targetMinecraft}"
+}
+
+repositories {
+	mavenCentral()
+}
+
+loom {
+	splitEnvironmentSourceSets()
+	mods {
+		"kloberpacks" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+sourceSets.client.java.srcDir("${versionSource}/client/java")
+sourceSets.client.resources.srcDir("${versionSource}/resources")
+
+dependencies {
+	minecraft "com.mojang:minecraft:${targetMinecraft}"
+	implementation "net.fabricmc:fabric-loader:${target.loader}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${target.api}"
+
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+processResources {
+	inputs.property 'version', project.version
+	inputs.property 'minecraft_range', minecraftRange
+	inputs.property 'minimum_fabric_loader', minimumFabricLoader
+	filesMatching('fabric.mod.json') {
+		expand version: project.version,
+			minecraft_range: minecraftRange,
+			minimum_fabric_loader: minimumFabricLoader
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = target.java
+	options.encoding = 'UTF-8'
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.toVersion(target.java)
+	targetCompatibility = JavaVersion.toVersion(target.java)
+}
+
+test {
+	useJUnitPlatform()
+	testLogging {
+		events 'passed', 'skipped', 'failed'
+		exceptionFormat 'full'
+	}
+}
+
+jar {
+	from('LICENSE') { rename { "${it}_${project.base.archivesName.get()}" } }
+}
+
+// Fail fast if the bundled preset archives are missing: the preset system depends on them.
+tasks.register('checkPresets') {
+	group = 'verification'
+	description = 'Verifies that every bundled preset pack archive is present and readable.'
+	doLast {
+		def dir = file('src/client/resources/assets/kloberpacks/presets')
+		def zips = dir.listFiles({ f -> f.name.endsWith('.zip') } as FileFilter) ?: [] as File[]
+		if (zips.length == 0) {
+			throw new GradleException("No preset archives found in ${dir}")
+		}
+		zips.sort { it.name }
+		zips.each { zip ->
+			new java.util.zip.ZipFile(zip).withCloseable { zf ->
+				def meta = zf.getEntry('pack.mcmeta')
+				if (meta == null) {
+					throw new GradleException("${zip.name} has no pack.mcmeta at the archive root")
+				}
+			}
+		}
+		logger.lifecycle("Presets verified: ${zips.collect { it.name }.join(', ')}")
+	}
+}
+
+tasks.named('build') { dependsOn 'checkPresets' }
+
+publishing {
+	publications {
+		mavenJava(MavenPublication) {
+			from components.java
+		}
+	}
+	repositories {
+		maven {
+			url = layout.buildDirectory.dir('repo')
+		}
+	}
+}

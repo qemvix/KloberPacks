@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Test-only logging: console output and nothing else.
+
+  Without this file Log4j picks up Minecraft's own configuration from the test classpath, which opens
+  logs/latest.log in the project directory every time `gradlew test` runs. Several tests deliberately
+  feed the config loader corrupt data and expect the recovery path, so the noisy INFO/ERROR lines that
+  prove those branches work should not end up as repository files.
+-->
+<Configuration status="ERROR">
+  <Appenders>
+    <Console name="Console" target="SYSTEM_OUT">
+      <PatternLayout pattern="%d{HH:mm:ss.SSS} %-5level %logger{1} - %msg%n"/>
+    </Console>
+  </Appenders>
+  <Loggers>
+    <Logger name="KloberPacks" level="warn" additivity="false">
+      <AppenderRef ref="Console"/>
+    </Logger>
+    <Root level="warn">
+      <AppenderRef ref="Console"/>
+    </Root>
+  </Loggers>
+</Configuration>

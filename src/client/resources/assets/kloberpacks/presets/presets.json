@@ -1,0 +1,133 @@
+{
+  "presets": [
+    {
+      "id": "tokyo_ghoul",
+      "name": "Tokyo Ghoul",
+      "author": "critpvp & Frixicn",
+      "archive": "tokyo_ghoul.zip",
+      "accent": "#B0304A",
+      "note": "Kagune palette: red-black particle and netherite armour rework.",
+      "highlights": [
+        "textures/particle",
+        "textures/item",
+        "textures/entity/equipment"
+      ]
+    },
+    {
+      "id": "kinos_blood_pack",
+      "name": "Kino's Blood Pack",
+      "author": "Kino",
+      "archive": "kinos_blood_pack.zip",
+      "accent": "#C0392B",
+      "note": "Crimson GUI, items and armour with heavy blood effects.",
+      "highlights": [
+        "textures/gui",
+        "textures/item",
+        "textures/block",
+        "textures/entity/equipment"
+      ]
+    },
+    {
+      "id": "ribbon_violet",
+      "name": "Ribbon Violet",
+      "author": "Aura Dad",
+      "archive": "ribbon_violet.zip",
+      "accent": "#8B5CF6",
+      "note": "Infinite ribbons, violet take: blocks, items and armour sheets.",
+      "highlights": [
+        "textures/block",
+        "textures/item",
+        "textures/gui",
+        "textures/entity/equipment"
+      ]
+    },
+    {
+      "id": "ribbon_sculk",
+      "name": "Ribbon Sculk",
+      "author": "Aura Dad",
+      "archive": "ribbon_sculk.zip",
+      "accent": "#2C8C99",
+      "note": "Infinite ribbons, sculk take: teal items, blocks and armour.",
+      "highlights": [
+        "textures/item",
+        "textures/block",
+        "textures/gui",
+        "textures/entity/equipment"
+      ]
+    },
+    {
+      "id": "jec_black_hole",
+      "name": "Jec's Black Hole",
+      "author": "_Jec",
+      "archive": "jec_black_hole.zip",
+      "accent": "#6B7280",
+      "note": "Minimal dark items and GUI with black-hole armour.",
+      "highlights": [
+        "textures/item",
+        "textures/gui",
+        "textures/block",
+        "textures/entity/equipment"
+      ]
+    },
+    {
+      "id": "barebones_pvp",
+      "name": "Barebones PVP",
+      "author": "TheobaldTheBird",
+      "archive": "barebones_pvp.zip",
+      "accent": "#E0A458",
+      "note": "Full barebones overhaul: blocks, items, entities and armour.",
+      "highlights": [
+        "textures/block",
+        "textures/item",
+        "textures/entity",
+        "textures/gui",
+        "textures/particle"
+      ]
+    },
+    {
+      "id": "lsharpness_500k",
+      "name": "LSharpness 500k",
+      "author": "Hydra",
+      "archive": "lsharpness_500k.zip",
+      "accent": "#FF6B35",
+      "note": "Loud PvP pack: GUI, particles, trims and equipment.",
+      "highlights": [
+        "textures/gui",
+        "textures/particle",
+        "textures/item",
+        "textures/trims",
+        "textures/entity/equipment"
+      ]
+    },
+    {
+      "id": "vanilla_plus",
+      "name": "Vanilla+ V2",
+      "author": "Marlowww",
+      "archive": "vanilla_plus.zip",
+      "accent": "#FA00E4",
+      "note": "2D crystal blocks, cleaned GUI and full armour set.",
+      "highlights": [
+        "textures/gui",
+        "textures/font",
+        "textures/item",
+        "textures/block",
+        "textures/entity/equipment"
+      ]
+    },
+    {
+      "id": "swight_v3hemax",
+      "name": "Swight V3HEMax",
+      "author": "Sub4jiro, Aselupa, TNTBlazer",
+      "archive": "swight_v3hemax.zip",
+      "accent": "#4CC2FF",
+      "note": "Competitive PvP suite: GUI, items, paintings, trims and armour.",
+      "highlights": [
+        "textures/gui",
+        "textures/item",
+        "textures/particle",
+        "textures/trims",
+        "textures/entity/equipment"
+      ]
+    }
+  ]
+}

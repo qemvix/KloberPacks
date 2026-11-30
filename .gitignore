@@ -1,0 +1,31 @@
+# Gradle
+.gradle/
+build/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Minecraft run/config data produced by `gradlew runClient`
+run/
+
+# Log files written by a test or run JVM
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local secrets and machine-specific overrides
+*.env
+local.properties
+
+# Preset archives are part of the source tree and must stay tracked.
+!src/client/resources/assets/kloberpacks/presets/*.zip
+
+# Release jars are published as release assets, not committed. Notes and checksums are tracked.
+release/**/*.jar

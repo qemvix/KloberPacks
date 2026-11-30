@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "kloberpacks",
+  "version": "${version}",
+  "name": "KloberPacks",
+  "description": "An advanced in-game Minecraft texture pack creator and customisation studio.",
+  "authors": [
+    "qemvix"
+  ],
+  "contact": {
+    "homepage": "https://github.com/qemvix/KloberPacks",
+    "sources": "https://github.com/qemvix/KloberPacks",
+    "issues": "https://github.com/qemvix/KloberPacks/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/kloberpacks/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.kloberpacks.client.KloberPacksClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${minimum_fabric_loader}",
+    "minecraft": "${minecraft_range}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
